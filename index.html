@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Portfolio</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background:#f4f4f4;
+      color:#111;
+      overflow-x:hidden;
+    }
+
+    .container{
+      display:grid;
+      grid-template-columns: 38% 62%;
+      min-height:100vh;
+    }
+
+    /* 左側資訊 */
+    .left{
+      background:#efefef;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+    }
+
+    .intro{
+      padding:60px 40px;
+    }
+
+    .intro h1{
+      font-size:56px;
+      line-height:1.05;
+      color:#006b4f;
+      margin-bottom:20px;
+      font-weight:800;
+    }
+
+    .intro p{
+      font-size:18px;
+      color:#444;
+      margin-bottom:40px;
+    }
+
+    .socials{
+      display:flex;
+      gap:16px;
+      margin-bottom:30px;
+    }
+
+    .socials a{
+      width:42px;
+      height:42px;
+      border-radius:50%;
+      background:#d9d9d9;
+      color:#111;
+      text-decoration:none;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:18px;
+      transition:0.3s;
+    }
+
+    .socials a:hover{
+      background:#006b4f;
+      color:white;
+    }
+
+    .btn{
+      display:inline-block;
+      background:#007a53;
+      color:white;
+      padding:16px 34px;
+      text-decoration:none;
+      font-weight:bold;
+      transition:0.3s;
+    }
+
+    .btn:hover{
+      background:#005d3f;
+    }
+
+    /* 左下作品區 */
+    .work-preview{
+      position:relative;
+      height:300px;
+      background:url('me.jpg') center/cover no-repeat;
+    }
+
+    .work-overlay{
+      position:absolute;
+      inset:0;
+      background:rgba(0,0,0,0.35);
+      display:flex;
+      align-items:flex-end;
+      padding:30px;
+    }
+
+    .work-overlay h2{
+      color:white;
+      font-size:34px;
+      font-weight:700;
+    }
+
+    /* 右側大圖 */
+    .right{
+      position:relative;
+      overflow:hidden;
+    }
+
+    .hero-img{
+      width:100%;
+      height:100vh;
+      object-fit:cover;
+      display:block;
+      filter:contrast(1.05) saturate(1.05);
+    }
+
+    .floating-card{
+      position:absolute;
+      bottom:40px;
+      left:40px;
+      background:rgba(255,255,255,0.9);
+      padding:24px;
+      backdrop-filter:blur(8px);
+      max-width:320px;
+    }
+
+    .floating-card h3{
+      font-size:28px;
+      margin-bottom:10px;
+    }
+
+    .floating-card p{
+      color:#444;
+      margin-bottom:20px;
+      line-height:1.6;
+    }
+
+    .floating-card a{
+      color:#007a53;
+      font-weight:bold;
+      text-decoration:none;
+    }
+
+    /* RWD */
+    @media(max-width:900px){
+      .container{
+        grid-template-columns:1fr;
+      }
+
+      .hero-img{
+        height:70vh;
+      }
+
+      .intro h1{
+        font-size:42px;
+      }
+
+      .floating-card{
+        left:20px;
+        right:20px;
+        bottom:20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- 左側 -->
+    <section class="left">
+
+      <div class="intro">
+        <h1>
+          Creative<br>
+          Portfolio
+        </h1>
+
+        <p>
+          嗨，我是你的名字。<br>
+          我是一位設計師 / 攝影師 / 創作者。
+        </p>
+
+        <div class="socials">
+          <a href="#">IG</a>
+          <a href="#">YT</a>
+          <a href="#">FB</a>
+        </div>
+
+        <a class="btn" href="work.pdf" target="_blank">
+          查看作品集
+        </a>
+      </div>
+
+      <!-- 左下圖片 -->
+      <div class="work-preview">
+        <div class="work-overlay">
+          <h2>Selected Works</h2>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- 右側大圖 -->
+    <section class="right">
+
+      <!-- 你的個人照片 -->
+      <img src="me.jpg" alt="My Photo" class="hero-img">
+
+      <div class="floating-card">
+        <h3>About Me</h3>
+
+        <p>
+          專注於視覺設計、品牌形象與數位創作。
+          喜歡極簡、時尚與音樂感的設計風格。
+        </p>
+
+        <a href="work.pdf" target="_blank">
+          Open Portfolio →
+        </a>
+      </div>
+
+    </section>
+
+  </div>
+
+</body>
+</html>
